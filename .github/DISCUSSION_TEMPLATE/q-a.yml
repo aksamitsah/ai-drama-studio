@@ -1,0 +1,25 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask anything. Tip: check **Settings** (every line should say *ready*) and your drama's **Activity** log
+        first. Remove emails, Google project IDs and keys from anything you paste.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options:
+        - Mac
+        - Windows
+        - Linux
+        - Not about a computer
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried

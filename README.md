@@ -22,8 +22,58 @@ Turn one sentence into a vertical (9:16) short drama series, on your own compute
 
 ---
 
+## Features
+
+Everything below is built and working today. ✅ = in the app now. What's planned next is in
+[Upcoming](#upcoming-more-video-and-image-models-from-cheapest-to-best).
+
+**Write with Claude** (on your Claude plan, no API key)
+- ✅ Brainstorm an idea with Claude, or refine your own, with the chat history saved
+- ✅ Series bible and an outline of every episode
+- ✅ Characters with fixed looks (same face and clothes in every shot), voices and character sheets
+- ✅ Episodes written in order with continuity: hook in the first 3 seconds, cliffhanger at the end
+- ✅ Change anything by asking in plain words, or edit it yourself
+- ✅ Script review before paying: free automatic checks, plus a Claude review with a score, hook, cliffhanger
+  and continuity checks and notes you can fix with one click
+
+**Languages**
+- ✅ 12 languages: English, Hindi, Nepali, Bengali, Marathi, Tamil, Telugu, Urdu, Spanish, Portuguese,
+  Indonesian and Arabic
+- ✅ For each language, choose *speaks on screen*, *dubbed* or *voice-over*. The video is paid for once and reused.
+- ✅ Subtitles for every language
+
+**Film with Google** (Vertex AI)
+- ✅ Veo 3.1 video in Lite, Fast or Standard quality; Nano Banana start frames; Gemini voices
+- ✅ Choose the resolution, image size and visual style
+- ✅ Many shots made at the same time (you set how many)
+- ✅ Shots that Google refuses are reworded by Claude and tried again (a refused shot costs nothing)
+
+**Money: you approve every cent**
+- ✅ Rough cost while you set up a drama; exact cost before every run
+- ✅ Nothing is paid until you approve, and never more than the drama's budget
+- ✅ Files that already exist are never paid for again
+- ✅ Usage page: your Claude plan limits and Google spend, before and after each run
+
+**Finish and share** (free, on your computer)
+- ✅ Live view of every file: done, being made, not made yet or failed
+- ✅ Your logo (PNG, JPG, WebP or SVG) and name on any episode, in any corner or anywhere you drag it.
+  The originals are never changed.
+- ✅ Join any videos, original or labelled, in any mix, into one film with matching subtitles and the same
+  size and frame rate
+- ✅ Export a whole drama as one `.drama.zip`, and import it on any computer
+- ✅ Download a finished sample drama to explore
+- ✅ Delete a video or a whole drama (it goes to the Trash)
+
+**App**
+- ✅ Mac (Apple Silicon and Intel) and Windows installers
+- ✅ One-click setup installs Python, the Google Cloud CLI and Claude Code with no admin password; ffmpeg is
+  built in
+- ✅ Runs on your computer only, with a local login; no keys stored in the app
+- ✅ Notifications when a long job finishes
+
 ## Contents
 
+- [Features](#features)
 1. [Install](#1-install)
 2. [First run: set up everything](#2-first-run-set-up-everything)
 3. [Try the sample drama](#3-try-the-sample-drama)
@@ -59,11 +109,37 @@ Press the button for your computer. Each one downloads a single installer file:
 Not sure which Mac you have? Open the Apple menu → **About This Mac**. "Chip: Apple M…" means Apple Silicon;
 "Processor: Intel" means Intel. Older versions are on the **[Releases](../../releases)** page.
 
-- **Mac:** open the .dmg and drag **AI Drama Studio** to Applications. The app isn't signed with an Apple
-  developer certificate yet, so the first time, macOS says it can't check it. Open **System Settings → Privacy &
-  Security**, scroll down and press **Open Anyway**. You only need to do this once.
+- **Mac:** open the .dmg and drag **AI Drama Studio** to Applications. Then follow
+  [Mac: opening it the first time](#mac-opening-it-the-first-time) below.
 - **Windows:** run the installer. If SmartScreen says "Windows protected your PC", press **More info → Run
   anyway**. You only need to do this once.
+
+### Mac: opening it the first time
+
+The app isn't signed with a paid Apple developer certificate yet, so the first time you open it macOS shows:
+
+> **"AI Drama Studio" Not Opened**
+> Apple could not verify "AI Drama Studio" is free of malware that may harm your Mac or compromise your privacy.
+> &nbsp;&nbsp;&nbsp;[Done] &nbsp;&nbsp; [Move to Trash]
+
+This is normal for apps from outside the App Store. **Don't press Move to Trash.** Do this once:
+
+1. Press **Done**.
+2. Open **System Settings → Privacy & Security** (Apple menu → System Settings, then Privacy & Security in the sidebar).
+3. Scroll down to **Security**. You'll see *"AI Drama Studio" was blocked to protect your Mac.* Press **Open Anyway**.
+   (The button stays there for about an hour after you tried to open the app. If it's gone, open the app again
+   and come back.)
+4. A last dialog asks again: press **Open Anyway**, then enter your Mac password or use Touch ID.
+
+The app opens, and from now on it opens normally, with no warning. After you install a new version you may need
+to do it once more.
+
+If macOS says the app **"is damaged and can't be opened"** instead, it is the same block, worded differently. Open
+**Terminal** and run this once, then open the app again:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/AI Drama Studio.app"
+```
 
 You also need:
 - **A Claude plan** (Pro or Max) for the writing.

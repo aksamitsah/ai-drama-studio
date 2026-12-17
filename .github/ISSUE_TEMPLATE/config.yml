@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/aksamitsah/ai-drama-studio/discussions/categories/q-a
+    about: How do I…? Why does…? Ask in Discussions → Q&A.
+  - name: Share an idea
+    url: https://github.com/aksamitsah/ai-drama-studio/discussions/categories/ideas
+    about: New features, new video or image models. Shape it with others first.
+  - name: Report a security problem
+    url: https://github.com/aksamitsah/ai-drama-studio/security/advisories/new
+    about: Privately. Never post security problems in public.

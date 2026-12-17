@@ -1,0 +1,28 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas start here. Others can vote and add to it; when it's clear, a maintainer turns it into an issue.
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should AI Drama Studio do, and who is it for?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What is hard today? A real example helps.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of idea
+      options:
+        - New video, image or voice model
+        - Writing and story (Claude)
+        - Export, sharing, posting
+        - Setup and install
+        - Something else

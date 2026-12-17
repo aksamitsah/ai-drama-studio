@@ -1,0 +1,83 @@
+name: Bug report
+description: Something in AI Drama Studio is broken or does the wrong thing.
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **remove your email, Google project ID and anything that looks like a key or
+        token** from logs and screenshots before you post. Security problems go here instead:
+        [report a vulnerability privately](../security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+      placeholder: |
+        1. Opened Export, ticked EP01 (original) and EP02 (with label)
+        2. Pressed Join into one video
+        3. Expected one video; got "ffmpeg failed"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Install / first open
+        - Setup (tools and sign-ins)
+        - Story, characters or episodes (Claude writing)
+        - Script review
+        - Cost estimate or Generate (Google)
+        - Export (labels, joins)
+        - Files, Activity or Usage
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Your computer
+      options:
+        - Mac with Apple Silicon
+        - Mac with Intel
+        - Windows 11
+        - Windows 10
+        - Linux
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run it?
+      options:
+        - Desktop app (.dmg or .exe)
+        - From source (npm start)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The release you installed (e.g. v0.1.0), or the commit if you run from source.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: From the drama's Activity tab, or the job that failed. Remove private details first.
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshots or anything else
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: Settings shows every tool and sign-in as ready (or this bug is about setup).
+          required: false
+        - label: I removed emails, Google project IDs, keys and tokens from what I pasted.
+          required: true

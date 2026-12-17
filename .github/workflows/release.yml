@@ -93,4 +93,28 @@ jobs:
           name: AI Drama Studio ${{ inputs.version }}
           draft: false           # published at once, so the README download buttons work
           files: out/*
-          generate_release_notes: true
+          generate_release_notes: true   # the change list goes under the install notes below
+          body: |
+            ## Install
+
+            - **Mac (Apple Silicon M1–M4):** `AI-Drama-Studio-mac-arm64.dmg` · **Mac (Intel):** `AI-Drama-Studio-mac-x64.dmg`
+            - **Windows 10 / 11:** `AI-Drama-Studio-Windows-Setup.exe`
+
+            ### Mac: the first time you open it
+
+            The app isn't signed with a paid Apple certificate yet, so macOS says **"AI Drama Studio" Not Opened**
+            with **Done** and **Move to Trash**. **Don't press Move to Trash.**
+
+            1. Press **Done**.
+            2. Open **System Settings → Privacy & Security**, scroll down to **Security**.
+            3. Next to *"AI Drama Studio" was blocked to protect your Mac*, press **Open Anyway**.
+            4. Press **Open Anyway** again and enter your Mac password or use Touch ID.
+
+            You only do this once (and maybe once after each update). If macOS says the app **"is damaged"**, run
+            `xattr -dr com.apple.quarantine "/Applications/AI Drama Studio.app"` in Terminal, then open it again.
+
+            ### Windows: the first time
+
+            If SmartScreen says **"Windows protected your PC"**, press **More info → Run anyway**.
+
+            Then open **Settings** in the app and press **Set up everything**.
