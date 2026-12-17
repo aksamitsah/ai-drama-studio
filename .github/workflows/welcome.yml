@@ -1,0 +1,28 @@
+# Says hello to people opening their first issue or pull request. Never checks out or runs their code.
+name: Welcome
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            Thanks for your first issue, and welcome! 🎬 A maintainer will look at it soon.
+            If it's a question rather than a bug, [Discussions → Q&A](../discussions/categories/q-a) is the quickest place to get help.
+            Please make sure there are no emails, Google project IDs, keys or tokens in what you posted.
+          pr-message: |
+            Thanks for your first pull request, and welcome! 🎬
+            The checks run by themselves; if one fails, its log says what to fix (`npm run check` runs the same on your computer).
+            A maintainer will review it soon. The rules are in [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).

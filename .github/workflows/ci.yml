@@ -1,0 +1,40 @@
+# Checks on every pull request and every push to main: the same as `npm run check`
+# (syntax, Python engine, private-data and secret scan, tests) on Mac, Windows and Linux.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # No install scripts: the checks don't need the Electron or ffmpeg downloads.
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+        env:
+          CI: 'true'

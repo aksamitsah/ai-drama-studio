@@ -3,6 +3,7 @@
 import { TMP } from './helpers.js';
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import net from 'node:net';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -73,8 +74,15 @@ test('a fresh install asks to create the first account', async () => {
 });
 
 test('other host names are refused (DNS rebinding)', async () => {
-  const r = await call('/api/session', { headers: { host: 'evil.example.com' } });
-  assert.equal(r.status, 403);
+  // fetch() won't send a custom Host header, so use a raw request.
+  const { port } = new URL(base);
+  const status = await new Promise((resolve, reject) => {
+    http.get({ host: '127.0.0.1', port, path: '/api/session', headers: { host: 'evil.example.com' } }, (res) => {
+      res.resume();
+      resolve(res.statusCode);
+    }).on('error', reject);
+  });
+  assert.equal(status, 403);
 });
 
 test('changes without the x-studio header are refused', async () => {

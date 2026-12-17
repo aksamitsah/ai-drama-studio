@@ -15,7 +15,9 @@
     "desktop": "electron .",
     "dist:mac": "electron-builder --mac --publish never",
     "dist:win": "electron-builder --win --publish never",
-    "icon": "electron build/make-icon.cjs"
+    "icon": "electron build/make-icon.cjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.0",

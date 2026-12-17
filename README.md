@@ -7,6 +7,14 @@ Turn one sentence into a vertical (9:16) short drama series, on your own compute
 **ffmpeg assembles** the finished episodes. You see the exact cost and approve it before anything is paid for.
 
 <p align="center">
+<a href="https://github.com/aksamitsah/ai-drama-studio/actions/workflows/ci.yml"><img alt="Checks" src="https://github.com/aksamitsah/ai-drama-studio/actions/workflows/ci.yml/badge.svg"></a>
+<a href="https://github.com/aksamitsah/ai-drama-studio/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/aksamitsah/ai-drama-studio?color=f2a93b&labelColor=1b1713"></a>
+<a href="https://github.com/aksamitsah/ai-drama-studio/discussions"><img alt="Discussions" src="https://img.shields.io/github/discussions/aksamitsah/ai-drama-studio?color=f2a93b&labelColor=1b1713"></a>
+<a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-f2a93b?labelColor=1b1713"></a>
+<a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-7fcf95?labelColor=1b1713"></a>
+</p>
+
+<p align="center">
 <a href="https://github.com/aksamitsah/ai-drama-studio/releases/latest/download/AI-Drama-Studio-mac-arm64.dmg"><img alt="Download for Mac (Apple Silicon)" src="https://img.shields.io/badge/Download-Mac%20%28Apple%20Silicon%29-f2a93b?style=for-the-badge&logo=apple&logoColor=white&labelColor=1b1713"></a>
 <a href="https://github.com/aksamitsah/ai-drama-studio/releases/latest/download/AI-Drama-Studio-mac-x64.dmg"><img alt="Download for Mac (Intel)" src="https://img.shields.io/badge/Download-Mac%20%28Intel%29-f2a93b?style=for-the-badge&logo=apple&logoColor=white&labelColor=1b1713"></a>
 <a href="https://github.com/aksamitsah/ai-drama-studio/releases/latest/download/AI-Drama-Studio-Windows-Setup.exe"><img alt="Download for Windows" src="https://img.shields.io/badge/Download-Windows-f2a93b?style=for-the-badge&logo=windows&logoColor=white&labelColor=1b1713"></a>
@@ -87,6 +95,7 @@ Everything below is built and working today. ✅ = in the app now. What's planne
 11. [Privacy, safety and costs](#11-privacy-safety-and-costs)
 12. [Google's $300 free credit, and what $300 makes](#12-googles-300-free-credit-and-what-300-makes)
 13. [Upcoming: more video and image models](#upcoming-more-video-and-image-models-from-cheapest-to-best)
+14. [Contributing and getting help](#contributing-and-getting-help)
 
 ---
 
@@ -411,6 +420,21 @@ is made.
 - An Anthropic API key, or Claude on Vertex, as alternatives to Claude Code
 - Port the engine from Python to Node (one less install)
 - Signed and notarized builds (no first-run warning)
+
+## Contributing and getting help
+
+Everyone is welcome, and most of the app can be worked on without spending anything on Google.
+
+- **Start here:** [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run it from source, where things are, the
+  rules (never spend without approval, keep private data private) and how pull requests work.
+- **Pick a task:** issues labelled [`good first issue`](../../labels/good%20first%20issue) or
+  [`help wanted`](../../labels/help%20wanted), or anything in **Upcoming** above.
+- **Ask or suggest:** [Discussions](../../discussions) for questions (Q&A), ideas, and dramas you made (Show and tell).
+- **Report a bug:** [New issue](../../issues/new/choose). **A security problem:** privately, see [SECURITY.md](SECURITY.md).
+- **Automatic checks:** every pull request is checked on Mac, Windows and Linux (syntax, the Python engine, a scan
+  for private data and secrets, and the tests). Run the same with `npm run check` before you push.
+
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). More help: [SUPPORT.md](SUPPORT.md).
 
 ## License
 
