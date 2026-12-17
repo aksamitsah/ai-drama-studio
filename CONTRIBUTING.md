@@ -85,7 +85,7 @@ These protect the people who use the app. A pull request that breaks one won't b
 npm run check
 ```
 
-This runs the same checks as GitHub does on every pull request: syntax of every file, the Python engine, a scan
+This runs the same checks as the project's GitHub check workflow (which the maintainer starts by hand): syntax of every file, the Python engine, a scan
 for private data and secrets, and the tests (`node --test`). If you change how the app looks, add a screenshot to
 the pull request. If you change what users do, update the README.
 

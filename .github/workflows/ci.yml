@@ -2,10 +2,9 @@
 # (syntax, Python engine, private-data and secret scan, tests) on Mac, Windows and Linux.
 name: Checks
 
+# Checks (syntax, engine, secret scan, tests): runs only when started by hand (Actions → Run workflow), never on commits, pushes,
+# pull requests or issues. The project owner starts builds and checks only when they want.
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

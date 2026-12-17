@@ -1,11 +1,10 @@
 # Says hello to people opening their first issue or pull request. Never checks out or runs their code.
 name: Welcome
 
+# Welcome message: runs only when started by hand (Actions → Run workflow), never on commits, pushes,
+# pull requests or issues. The project owner starts builds and checks only when they want.
 on:
-  issues:
-    types: [opened]
-  pull_request_target:
-    types: [opened]
+  workflow_dispatch:
 
 permissions:
   issues: write

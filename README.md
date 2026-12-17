@@ -431,8 +431,9 @@ Everyone is welcome, and most of the app can be worked on without spending anyth
   [`help wanted`](../../labels/help%20wanted), or anything in **Upcoming** above.
 - **Ask or suggest:** [Discussions](../../discussions) for questions (Q&A), ideas, and dramas you made (Show and tell).
 - **Report a bug:** [New issue](../../issues/new/choose). **A security problem:** privately, see [SECURITY.md](SECURITY.md).
-- **Automatic checks:** every pull request is checked on Mac, Windows and Linux (syntax, the Python engine, a scan
-  for private data and secrets, and the tests). Run the same with `npm run check` before you push.
+- **Checks:** run `npm run check` before you push: syntax, the Python engine, a scan for private data and secrets,
+  and the tests. The maintainer runs the same checks on Mac, Windows and Linux by hand before merging; nothing
+  runs automatically.
 
 Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). More help: [SUPPORT.md](SUPPORT.md).
 
