@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+
+# your private local data: login, sessions, settings, usage, chats
+data/
+
+# your dramas: scripts, images, videos, voices (large, personal)
+projects/
+
+# secrets
+.env
+.env.*
+*.pem
+*service-account*.json
+credentials*.json
+
+# Claude Code: personal settings stay local
+.claude/settings.local.json
+
+# OS / editor / Python
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+
+# desktop app builds (made by electron-builder)
+dist/
