@@ -1,0 +1,88 @@
+# Builds the installers on GitHub's machines and attaches them to a GitHub Release as separate files
+# (fixed names, so README links to releases/latest/download/<file> always get the newest version).
+#   Mac (Apple Silicon and Intel): .dmg    Windows: .exe (one-click installer)
+# Run it by pushing a tag like v0.2.0, or from the Actions tab ("Run workflow") to just get the files.
+#
+# Signing is optional. Without it the apps work, but macOS and Windows show a one-time warning (see README).
+# To sign and notarize the Mac app, add these repository secrets: CSC_LINK (base64 .p12 Developer ID cert),
+# CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest        # Apple Silicon
+            args: --mac dmg --arm64
+          - os: macos-15-intel      # Intel Macs
+            args: --mac dmg --x64
+          - os: windows-latest
+            args: --win nsis --x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Check the built-in ffmpeg and ffprobe
+        shell: bash
+        run: |
+          node -e "const r=require('module').createRequire(process.cwd()+'/x.js'); const f=r('ffmpeg-static'); const p=r('@ffprobe-installer/ffprobe').path; const fs=require('fs'); if(!fs.existsSync(f)||!fs.existsSync(p)) {console.error('missing', f, p); process.exit(1)} console.log(f); console.log(p)"
+
+      - name: Build
+        shell: bash
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          # Secrets that are not set arrive as empty strings; electron-builder would read an empty CSC_LINK as a path.
+          [[ -z "$CSC_LINK" ]] && unset CSC_LINK CSC_KEY_PASSWORD
+          [[ -z "$APPLE_ID" ]] && unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID
+          # package.json signs the Mac app ad hoc ("identity": "-") so it runs on Apple Silicon without a certificate.
+          # With a Developer ID certificate in the secrets, sign and notarize properly instead.
+          if [[ "${{ runner.os }}" == "macOS" && -n "$CSC_LINK" ]]; then
+            node -e "const f='package.json',p=JSON.parse(require('fs').readFileSync(f));delete p.build.mac.identity;p.build.mac.hardenedRuntime=true;p.build.mac.notarize=true;require('fs').writeFileSync(f,JSON.stringify(p,null,2))"
+          fi
+          npx electron-builder ${{ matrix.args }} --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: |
+            dist/*.dmg
+            dist/*.exe
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          draft: false           # published at once, so the README download buttons work
+          files: out/*
+          generate_release_notes: true
